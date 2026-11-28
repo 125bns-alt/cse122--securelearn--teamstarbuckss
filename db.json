@@ -1,0 +1,111 @@
+{
+  "users": [
+    { "id": 1, "fullName": "Trần Thị Mai", "email": "mai.tt@sv.edu.vn", "role": "student", "status": "active", "createdAt": "2026-11-20" },
+    { "id": 2, "fullName": "Lê Châu An", "email": "an.lc@sv.edu.vn", "role": "student", "status": "active", "createdAt": "2026-11-20" },
+    { "id": 3, "fullName": "Nguyễn Văn Giảng", "email": "giang.nv@edu.vn", "role": "teacher", "status": "active", "createdAt": "2026-11-18" },
+    { "id": 4, "fullName": "Quản trị hệ thống", "email": "admin@securelearn.vn", "role": "admin", "status": "active", "createdAt": "2026-11-01" },
+    { "id": 5, "fullName": "Phạm Minh Khôi", "email": "khoi.pm@sv.edu.vn", "role": "student", "status": "disabled", "createdAt": "2026-11-21" }
+  ],
+  "courses": [
+    { "id": 1, "code": "ATTT-01", "title": "An toàn thông tin", "description": "Bảo mật dữ liệu, nhận diện tấn công, mật mã và xác thực.", "teacherId": 3, "status": "open" },
+    { "id": 2, "code": "ATTT-02", "title": "An toàn thông tin (lớp 2)", "description": "Lớp học phần thứ hai.", "teacherId": 3, "status": "closed" }
+  ],
+  "chapters": [
+    { "id": 1, "courseId": 1, "title": "Chương 1: Tổng quan an toàn thông tin", "order": 1, "status": "active" },
+    { "id": 2, "courseId": 1, "title": "Chương 2: Mật mã học", "order": 2, "status": "active" },
+    { "id": 3, "courseId": 1, "title": "Chương 3: Xác thực và phân quyền", "order": 3, "status": "active" },
+    { "id": 4, "courseId": 1, "title": "Chương 4: Tấn công mạng và phòng thủ", "order": 4, "status": "active" },
+    { "id": 5, "courseId": 1, "title": "Chương 5: Nhận thức bảo mật", "order": 5, "status": "archived" }
+  ],
+  "lessons": [
+    { "id": 1, "chapterId": 1, "title": "Tam giác CIA là gì?", "type": "reading", "durationMinutes": 15, "status": "published" },
+    { "id": 2, "chapterId": 2, "title": "Mã hóa đối xứng và bất đối xứng", "type": "video", "durationMinutes": 25, "status": "published" },
+    { "id": 3, "chapterId": 2, "title": "Hàm băm và chữ ký số", "type": "slide", "durationMinutes": 20, "status": "published" },
+    { "id": 4, "chapterId": 3, "title": "Xác thực đa yếu tố (MFA)", "type": "reading", "durationMinutes": 15, "status": "published" },
+    { "id": 5, "chapterId": 4, "title": "Phân tích một vụ phishing thực tế", "type": "video", "durationMinutes": 30, "status": "archived" }
+  ],
+  "attackScenarios": [
+    {
+      "id": 1,
+      "type": "SQL Injection",
+      "title": "Chiếm quyền form đăng nhập",
+      "level": "cơ bản",
+      "status": "active",
+      "steps": [
+        { "order": 1, "attack": "Kẻ tấn công nhập ' OR '1'='1 trong ô username.", "defense": "Kiểm tra và làm sạch dữ liệu đầu vào." },
+        { "order": 2, "attack": "Truy vấn ghép chuỗi bị sai và trả về đúng tài khoản.", "defense": "Dùng Prepared Statement / tham số hóa truy vấn." },
+        { "order": 3, "attack": "Hệ thống cấp phiên đăng nhập cho kẻ tấn công.", "defense": "Áp dụng nguyên tắc đặc quyền tối thiểu và ghi nhật ký đăng nhập." }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "Phishing",
+      "title": "Email giả mạo ngân hàng",
+      "level": "cơ bản",
+      "status": "active",
+      "steps": [
+        { "order": 1, "attack": "Kẻ tấn công gửi email giả mạo yêu cầu xác minh tài khoản.", "defense": "Kiểm tra địa chỉ người gửi và tên miền liên kết." },
+        { "order": 2, "attack": "Nạn nhân bấm link dẫn tới trang đăng nhập giả.", "defense": "Không nhập thông tin qua link trong email; truy cập trực tiếp trang chính thức." },
+        { "order": 3, "attack": "Thông tin đăng nhập bị gửi về máy chủ của kẻ tấn công.", "defense": "Bật xác thực đa yếu tố và đổi mật khẩu ngay khi phát hiện." }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "Brute-force",
+      "title": "Dò mật khẩu tự động",
+      "level": "nâng cao",
+      "status": "disabled",
+      "steps": [
+        { "order": 1, "attack": "Kẻ tấn công thử hàng nghìn mật khẩu phổ biến vào form đăng nhập.", "defense": "Giới hạn số lần đăng nhập sai (rate-limit) theo IP và tài khoản." },
+        { "order": 2, "attack": "Hệ thống không phản hồi khác biệt nên không phát hiện bất thường.", "defense": "Ghi nhật ký và cảnh báo khi có nhiều lần đăng nhập thất bại liên tiếp." },
+        { "order": 3, "attack": "Mật khẩu yếu bị đoán trúng.", "defense": "Bắt buộc mật khẩu mạnh và xác thực đa yếu tố." }
+      ]
+    }
+  ],
+  "awarenessQuestions": [
+    {
+      "id": 1,
+      "scenario": "Email thông báo 'trúng thưởng' yêu cầu nhập mật khẩu để nhận quà.",
+      "options": ["An toàn", "Nghi ngờ", "Nguy hiểm"],
+      "answer": "Nguy hiểm",
+      "explanation": "Tổ chức thật không bao giờ xin mật khẩu qua email. Đây là dấu hiệu lừa đảo rõ ràng.",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "scenario": "Tin nhắn từ người lạ gửi link 'kiểm tra học phí' kèm tên miền lạ.",
+      "options": ["An toàn", "Nghi ngờ", "Nguy hiểm"],
+      "answer": "Nguy hiểm",
+      "explanation": "Tên miền lạ và yêu cầu truy cập link để kiểm tra học phí là chiêu phishing phổ biến. Hãy vào cổng thông tin chính thức của trường.",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "scenario": "Email từ giảng viên quen thuộc nhắc deadline nộp bài, không kèm link lạ.",
+      "options": ["An toàn", "Nghi ngờ", "Nguy hiểm"],
+      "answer": "An toàn",
+      "explanation": "Người gửi quen thuộc, nội dung phù hợp ngữ cảnh và không yêu cầu thông tin nhạy cảm.",
+      "status": "active"
+    }
+  ],
+  "cryptoLabs": [
+    { "id": 1, "title": "Mã hóa Caesar", "type": "encrypt", "algorithm": "caesar-demo", "description": "Dịch chuyển ký tự để minh họa mã hóa cổ điển.", "status": "active" },
+    { "id": 2, "title": "Đo độ mạnh mật khẩu", "type": "password", "algorithm": "rule-based", "description": "Chấm điểm mật khẩu theo độ dài, ký tự đặc biệt và từ phổ biến.", "status": "active" },
+    { "id": 3, "title": "Minh họa hash SHA-256", "type": "hash", "algorithm": "sha256-demo", "description": "So sánh đầu ra hash khi thay đổi một ký tự.", "status": "archived" }
+  ],
+  "submissions": [
+    { "id": 1, "studentId": 1, "awarenessQuestionId": 1, "answer": "Nguy hiểm", "score": 10, "status": "passed", "feedback": "Chính xác, nhận diện tốt dấu hiệu lừa đảo.", "submittedAt": "2026-11-25" },
+    { "id": 2, "studentId": 2, "awarenessQuestionId": 2, "answer": "Nghi ngờ", "score": 5, "status": "failed", "feedback": "Đúng hướng nhưng chưa xác định mức nguy hiểm; xem lại dấu hiệu tên miền lạ.", "submittedAt": "2026-11-25" },
+    { "id": 3, "studentId": 1, "awarenessQuestionId": 3, "answer": "An toàn", "score": null, "status": "pending", "feedback": "", "submittedAt": "2026-11-26" },
+    { "id": 4, "studentId": 5, "awarenessQuestionId": 1, "answer": "An toàn", "score": 0, "status": "archived", "feedback": "Bài nộp của tài khoản đã vô hiệu hóa.", "submittedAt": "2026-10-30" }
+  ],
+  "passwordPolicies": [
+    { "id": 1, "minLength": 12, "requireSpecial": true, "requireNumber": true, "requireUppercase": true, "forbidCommonWords": true, "note": "Chính sách mặc định cho tài khoản sinh viên." },
+    { "id": 2, "minLength": 8, "requireSpecial": false, "requireNumber": true, "requireUppercase": false, "forbidCommonWords": true, "note": "Mức tối thiểu (dùng cho demo)." }
+  ],
+  "aiTutorLogs": [
+    { "id": 1, "userId": 1, "question": "Mật khẩu 'abc123' có an toàn không?", "answer": "Không. Mật khẩu quá ngắn, thiếu ký tự đặc biệt và nằm trong danh sách phổ biến.", "status": "success", "createdAt": "2026-11-26" },
+    { "id": 2, "userId": 2, "question": "Phân tích email lạ này giúp mình.", "answer": "Chưa đủ dữ liệu: email không đính kèm nội dung hoặc người gửi.", "status": "insufficient_data", "createdAt": "2026-11-26" },
+    { "id": 3, "userId": 1, "question": "Gợi ý phòng thủ cho XSS.", "answer": "Lỗi dịch vụ, vui lòng thử lại.", "status": "error", "createdAt": "2026-11-27" }
+  ]
+}
