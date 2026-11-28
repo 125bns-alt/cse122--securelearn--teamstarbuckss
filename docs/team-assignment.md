@@ -2,27 +2,44 @@
 
 ## 1. Thành viên
 
-| Thành viên | Vai trò | Phụ trách chính |
+| Thành viên | Vai trò | Luồng end-to-end sở hữu |
 |---|---|---|
-| Trần Thị Mai | Nhóm trưởng | Điều phối chung; quản lý repo GitHub và tài liệu; màn hình vai trò Khách (Trang chủ, Danh sách khóa học), SV (Dashboard, Khóa học của tôi, Bảng điểm, Hồ sơ), GV (Quản lý bài tập & chấm điểm, Danh sách sinh viên), Admin (Dashboard, Quản lý người dùng, Phân quyền) |
-| Lê Châu An | Thành viên | Thiết kế Figma/Canva; màn hình vai trò Khách (Chi tiết khóa học, Đăng ký, Đăng nhập, Quên mật khẩu), SV (Xem bài giảng, Bài tập, Bài kiểm tra), GV (Dashboard, Quản lý khóa học, Học liệu, Bài kiểm tra), Admin (Duyệt khóa học, Nhật ký bảo mật, Cấu hình hệ thống) |
+| Trần Thị Mai | Nhóm trưởng | Làm bài nhận thức → chấm → xem điểm |
+| Lê Châu An | Thành viên | Dựng tình huống → mô phỏng → phân tích |
 
-Danh sách màn hình chi tiết và người phụ trách từng màn: xem [screen-list.md](screen-list.md).
+## 2. Màn hình phụ trách
 
-## 2. Quy ước làm việc
+Danh sách đầy đủ (mục tiêu, CRUD/trạng thái): xem [screen-list.md](screen-list.md).
 
-- Nhánh `main`: ổn định, dùng để nộp bài.
-- Nhánh `dev`: phát triển; mọi thay đổi gộp vào `dev` trước khi merge sang `main`.
-- Commit message theo dạng: `feat: ...`, `fix: ...`, `docs: ...`.
-- Họp nhóm định kỳ mỗi tuần để cập nhật tiến độ (lịch cụ thể cập nhật sau).
+| Trần Thị Mai (12 màn) | Lê Châu An (12 màn) |
+|---|---|
+| `index.html` | `visitor-attack-preview.html` |
+| `visitor-topic-feedback.html` | `student-attack-sim.html` |
+| `student-dashboard.html` | `student-crypto-auth.html` |
+| `student-security-awareness.html` | `teacher-attack-scenario-build.html` |
+| `student-defense-guide.html` | `teacher-exercise-build.html` |
+| `teacher-dashboard.html` | `teacher-class-analysis.html` |
+| `teacher-grading.html` | `admin-scenario-config.html` |
+| `admin-dashboard.html` | `forgot-password.html` |
+| `admin-user-management.html` | `profile.html` |
+| `login.html` | `settings.html` |
+| `register.html` | `403.html` |
+| `notifications.html` | `404.html` |
 
-## 3. Mốc 1 — Chốt đề tài, phân tích nghiệp vụ & thiết kế (hạn 23:59 06/12/2026)
+## 3. Quy ước làm việc
+
+- `main` ổn định; `dev` tích hợp; mỗi màn một nhánh `feature/<ten-man>` → PR → review chéo → merge `dev`.
+- Commit message: `feat: ...`, `fix: ...`, `docs: ...`.
+- Quản lý việc trên Trello/Notion; mỗi thẻ ghi rõ màn hình, người phụ trách, hạn.
+- Video OBS giảng giải cho từng luồng end-to-end.
+
+## 4. Mốc 1 — hạn 23:59 06/12/2026
 
 | Công việc | Người phụ trách | Hạn |
 |---|---|---|
 | Chốt đề tài trên LMS | Trần Thị Mai | 06/12/2026 |
-| Tạo repo GitHub (main + dev), cập nhật link lên LMS | Trần Thị Mai | 06/12/2026 |
-| Khung tài liệu: README, project-proposal, team-assignment, screen-list | Trần Thị Mai | 06/12/2026 |
-| Thiết kế Figma/Canva toàn bộ màn hình | Lê Châu An | 06/12/2026 |
-| Cập nhật design/figma-link.txt | Lê Châu An | 06/12/2026 |
+| Repo GitHub (`main` + `dev`) và cập nhật link lên LMS | Trần Thị Mai | 06/12/2026 |
+| Bảng kiểm kê + đề xuất (README, proposal, team-assignment, screen-list) | Trần Thị Mai | 06/12/2026 |
+| Thiết kế Figma/Canva 16 màn bắt buộc + 8 màn dùng chung | Cả hai (Mai: Khách trừ attack-preview, SV dashboard/awareness/defense, GV dashboard/grading, Admin dashboard/user-mgmt; An: attack-preview, sim, crypto, build ×2, class-analysis, admin-config + shared) | 06/12/2026 |
+| Cập nhật `design/figma-link.txt` | Lê Châu An | 06/12/2026 |
 | Tạo thẻ công việc trên Bảng công việc LMS | Trần Thị Mai | 06/12/2026 |
