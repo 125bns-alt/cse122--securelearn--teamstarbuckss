@@ -38,8 +38,8 @@ Danh sách đầy đủ (mục tiêu, CRUD/trạng thái): xem [screen-list.md](
 | Công việc | Người phụ trách | Hạn |
 |---|---|---|
 | Chốt đề tài trên LMS | Trần Thị Mai | 06/12/2026 |
-| Repo GitHub (`main` + `dev`) và cập nhật link lên LMS | Trần Thị Mai | 06/12/2026 |
-| Bảng kiểm kê + đề xuất (README, proposal, team-assignment, screen-list) | Trần Thị Mai | 06/12/2026 |
+| Repo GitHub (`main` + `dev`) và cập nhật link lên LMS | Lê Châu An | 06/12/2026 |
+| Bảng kiểm kê + đề xuất (README, proposal, team-assignment, screen-list) | Lê Châu An | 06/12/2026 |
 | Thiết kế Figma/Canva 16 màn bắt buộc + 8 màn dùng chung | Cả hai (Mai: Khách trừ attack-preview, SV dashboard/awareness/defense, GV dashboard/grading, Admin dashboard/user-mgmt; An: attack-preview, sim, crypto, build ×2, class-analysis, admin-config + shared) | 06/12/2026 |
 | Cập nhật `design/figma-link.txt` | Lê Châu An | 06/12/2026 |
 | Tạo thẻ công việc trên Bảng công việc LMS | Trần Thị Mai | 06/12/2026 |
